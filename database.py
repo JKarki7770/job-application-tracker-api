@@ -2,6 +2,8 @@ import sqlite3
 from contextlib import closing
 from pathlib import Path
 
+from schemas import ApplicationCreate
+
 PROJECT_DIR = Path(__file__).resolve().parent
 DATABASE_PATH = PROJECT_DIR / "applications.db"
 SCHEMA_PATH = PROJECT_DIR / "schema.sql"
@@ -12,3 +14,31 @@ def initialize_database():
 
     with closing(sqlite3.connect(DATABASE_PATH)) as connection:
         connection.executescript(schema)
+
+
+def create_application(application: ApplicationCreate):
+    with closing(sqlite3.connect(DATABASE_PATH)) as connection:
+        connection.row_factory = sqlite3.Row
+
+        with connection:
+            row = connection.execute(
+                """
+                INSERT INTO applications (
+                    company, job_id, job_title, work_arrangement
+                )
+                VALUES (?, ?, ?, ?)
+                ON CONFLICT (company, job_id) DO NOTHING
+                RETURNING id, company, job_id, job_title, work_arrangement, status
+                """,
+                (
+                    application.company,
+                    application.job_id,
+                    application.job_title,
+                    application.work_arrangement,
+                ),
+            ).fetchone()
+
+        if row is None:
+            return None
+
+        return dict(row)

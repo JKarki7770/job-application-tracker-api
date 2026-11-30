@@ -1,11 +1,37 @@
+import pytest
 from fastapi.testclient import TestClient
 
+import database
 from main import app
 
 
-def test_health_returns_ok():
-    with TestClient(app) as client:
-        response = client.get("/health")
+@pytest.fixture
+def client(tmp_path, monkeypatch):
+    monkeypatch.setattr(database, "DATABASE_PATH", tmp_path / "test.db")
+
+    with TestClient(app) as test_client:
+        yield test_client
+
+
+def test_health_returns_ok(client):
+    response = client.get("/health")
 
     assert response.status_code == 200
     assert response.json() == {"status": "ok"}
+
+
+def test_create_application_rejects_duplicate(client):
+    application = {
+        "company": "Example Software",
+        "job_id": "DEMO-001",
+        "job_title": "Backend Engineer",
+        "work_arrangement": "remote",
+    }
+
+    created = client.post("/applications", json=application)
+    assert created.status_code == 201
+    assert created.json()["status"] == "draft"
+
+    application["company"] = "example software"
+    duplicate = client.post("/applications", json=application)
+    assert duplicate.status_code == 409
