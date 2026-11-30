@@ -42,3 +42,17 @@ def create_application(application: ApplicationCreate):
             return None
 
         return dict(row)
+
+
+def list_applications():
+    with closing(sqlite3.connect(DATABASE_PATH)) as connection:
+        connection.row_factory = sqlite3.Row
+        rows = connection.execute(
+            """
+            SELECT id, company, job_id, job_title, work_arrangement, status
+            FROM applications
+            ORDER BY id
+            """
+        ).fetchall()
+
+        return [dict(row) for row in rows]

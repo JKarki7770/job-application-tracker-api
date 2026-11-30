@@ -2,7 +2,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, HTTPException, status
 
-from database import create_application, initialize_database
+from database import create_application, initialize_database, list_applications
 from schemas import ApplicationCreate
 
 
@@ -31,3 +31,7 @@ def add_application(application: ApplicationCreate):
         )
 
     return saved_application
+
+@app.get("/applications")
+def get_applications():
+    return list_applications()
