@@ -35,3 +35,24 @@ def test_create_application_rejects_duplicate(client):
     application["company"] = "example software"
     duplicate = client.post("/applications", json=application)
     assert duplicate.status_code == 409
+
+
+def test_list_applications_returns_saved_job(client):
+    empty_response = client.get("/applications")
+    assert empty_response.status_code == 200
+    assert empty_response.json() == []
+
+    created = client.post(
+        "/applications",
+        json={
+            "company": "Example Software",
+            "job_id": "LIST-001",
+            "job_title": "Backend Engineer",
+            "work_arrangement": "remote",
+        },
+    )
+    assert created.status_code == 201
+
+    response = client.get("/applications")
+    assert response.status_code == 200
+    assert response.json() == [created.json()]
