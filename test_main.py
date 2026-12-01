@@ -56,3 +56,25 @@ def test_list_applications_returns_saved_job(client):
     response = client.get("/applications")
     assert response.status_code == 200
     assert response.json() == [created.json()]
+
+
+def test_list_applications_filters_by_work_arrangement(client):
+    application = {
+        "company": "Example Software",
+        "job_id": "FILTER-001",
+        "job_title": "Backend Engineer",
+        "work_arrangement": "remote",
+    }
+
+    remote = client.post("/applications", json=application)
+    assert remote.status_code == 201
+
+    hybrid = client.post(
+        "/applications",
+        json={**application, "job_id": "FILTER-002", "work_arrangement": "hybrid"},
+    )
+    assert hybrid.status_code == 201
+
+    response = client.get("/applications", params={"work_arrangement": "remote"})
+    assert response.status_code == 200
+    assert response.json() == [remote.json()]

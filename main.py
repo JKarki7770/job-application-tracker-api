@@ -1,4 +1,5 @@
 from contextlib import asynccontextmanager
+from typing import Literal
 
 from fastapi import FastAPI, HTTPException, status
 
@@ -33,5 +34,7 @@ def add_application(application: ApplicationCreate):
     return saved_application
 
 @app.get("/applications")
-def get_applications():
-    return list_applications()
+def get_applications(
+    work_arrangement: Literal["remote", "hybrid", "on-site"] | None = None,
+):
+    return list_applications(work_arrangement)
