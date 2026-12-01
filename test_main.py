@@ -78,3 +78,30 @@ def test_list_applications_filters_by_work_arrangement(client):
     response = client.get("/applications", params={"work_arrangement": "remote"})
     assert response.status_code == 200
     assert response.json() == [remote.json()]
+
+
+def test_submit_application_requires_confirmation_and_only_works_once(client):
+    created = client.post(
+        "/applications",
+        json={
+            "company": "Example Software",
+            "job_id": "STATUS-001",
+            "job_title": "Backend Engineer",
+            "work_arrangement": "remote",
+        },
+    )
+    assert created.status_code == 201
+
+    application_id = created.json()["id"]
+    url = f"/applications/{application_id}/status"
+
+    missing_date = client.patch(url, json={"status": "submitted"})
+    assert missing_date.status_code == 422
+
+    submission = {"status": "submitted", "confirmation_date": "2026-12-01"}
+    updated = client.patch(url, json=submission)
+    assert updated.status_code == 200
+    assert updated.json()["status"] == "submitted"
+
+    repeated = client.patch(url, json=submission)
+    assert repeated.status_code == 409

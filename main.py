@@ -3,9 +3,14 @@ from typing import Literal
 
 from fastapi import FastAPI, HTTPException, status
 
-from database import create_application, initialize_database, list_applications
-from schemas import ApplicationCreate
-
+from database import (
+    InvalidStatusTransition,
+    create_application,
+    initialize_database,
+    list_applications,
+    mark_application_submitted,
+)
+from schemas import ApplicationCreate, ApplicationStatusUpdate
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -38,3 +43,27 @@ def get_applications(
     work_arrangement: Literal["remote", "hybrid", "on-site"] | None = None,
 ):
     return list_applications(work_arrangement)
+
+
+@app.patch("/applications/{application_id}/status")
+def update_application_status(
+    application_id: int,
+    update: ApplicationStatusUpdate,
+):
+    try:
+        updated_application = mark_application_submitted(
+            application_id, update.confirmation_date
+        )
+    except InvalidStatusTransition as exc:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail=str(exc),
+        ) from exc
+
+    if updated_application is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Application not found.",
+        )
+
+    return updated_application
