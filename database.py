@@ -101,3 +101,28 @@ def mark_application_submitted(application_id: int, confirmation_date: date):
             )
 
         return dict(row)
+
+
+def list_application_history(application_id: int):
+    with closing(sqlite3.connect(DATABASE_PATH)) as connection:
+        connection.row_factory = sqlite3.Row
+
+        application = connection.execute(
+            "SELECT id FROM applications WHERE id = ?",
+            (application_id,),
+        ).fetchone()
+
+        if application is None:
+            return None
+
+        rows = connection.execute(
+            """
+            SELECT previous_status, new_status, confirmation_date, changed_at
+            FROM application_status_history
+            WHERE application_id = ?
+            ORDER BY id
+            """,
+            (application_id,),
+        ).fetchall()
+
+        return [dict(row) for row in rows]

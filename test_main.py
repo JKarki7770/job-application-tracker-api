@@ -105,3 +105,12 @@ def test_submit_application_requires_confirmation_and_only_works_once(client):
 
     repeated = client.patch(url, json=submission)
     assert repeated.status_code == 409
+
+    history = client.get(f"/applications/{application_id}/history")
+    assert history.status_code == 200
+
+    entries = history.json()
+    assert len(entries) == 1
+    assert entries[0]["previous_status"] == "draft"
+    assert entries[0]["new_status"] == "submitted"
+    assert entries[0]["confirmation_date"] == "2026-12-01"

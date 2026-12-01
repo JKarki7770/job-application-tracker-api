@@ -8,6 +8,7 @@ from database import (
     create_application,
     initialize_database,
     list_applications,
+    list_application_history,
     mark_application_submitted,
 )
 from schemas import ApplicationCreate, ApplicationStatusUpdate
@@ -67,3 +68,16 @@ def update_application_status(
         )
 
     return updated_application
+
+
+@app.get("/applications/{application_id}/history")
+def get_application_history(application_id: int):
+    history = list_application_history(application_id)
+
+    if history is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Application not found.",
+        )
+
+    return history
