@@ -114,3 +114,21 @@ def test_submit_application_requires_confirmation_and_only_works_once(client):
     assert entries[0]["previous_status"] == "draft"
     assert entries[0]["new_status"] == "submitted"
     assert entries[0]["confirmation_date"] == "2026-12-01"
+    
+    matching = client.get(
+        "/applications",
+        params={"work_arrangement": "remote", "status": "submitted"},
+    )
+    assert matching.status_code == 200
+    assert matching.json() == [updated.json()]
+    draft = client.get(
+        "/applications",
+        params={"work_arrangement": "remote", "status": "draft"},
+    )
+    assert draft.json() == []
+
+    hybrid = client.get(
+        "/applications",
+        params={"work_arrangement": "hybrid", "status": "submitted"},
+    )
+    assert hybrid.json() == []

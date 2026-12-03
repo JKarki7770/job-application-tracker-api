@@ -42,9 +42,12 @@ def add_application(application: ApplicationCreate):
 @app.get("/applications")
 def get_applications(
     work_arrangement: Literal["remote", "hybrid", "on-site"] | None = None,
+    status: Literal["draft", "submitted"] | None = None,
 ):
-    return list_applications(work_arrangement)
-
+    return list_applications(
+        work_arrangement=work_arrangement,
+        application_status=status,
+    )
 
 @app.patch("/applications/{application_id}/status")
 def update_application_status(
