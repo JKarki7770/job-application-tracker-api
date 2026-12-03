@@ -1,4 +1,5 @@
 # Job Application Tracker API
+[![Python tests](https://github.com/JKarki7770/job-application-tracker-api/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/JKarki7770/job-application-tracker-api/actions/workflows/tests.yml)
 
 A REST API for tracking job applications, built with Python, FastAPI, and SQLite.
 It prevents duplicate entries and records when a draft is marked as submitted.
