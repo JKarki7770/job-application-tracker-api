@@ -15,7 +15,7 @@ python -m pip install -r requirements.txt
 python -m uvicorn main:app --reload
 ```
 
-Open the [interactive API docs](http://127.0.0.1:8000/docs).
+Keep Uvicorn running, then open the [interactive API docs](http://127.0.0.1:8000/docs) in your browser. This address points to your own computer, so each visitor needs to start their own local copy of the API. The app creates its SQLite database on startup.
 The app creates its SQLite database on startup.
 
 ## Try the API
