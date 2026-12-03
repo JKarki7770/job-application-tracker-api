@@ -4,6 +4,9 @@
 A REST API for tracking job applications, built with Python, FastAPI, and SQLite.
 It prevents duplicate entries and records when a draft is marked as submitted.
 
+## API preview
+
+![Swagger UI showing the five Job Application Tracker API endpoints](docs/api-docs.png)
 ## Run locally
 
 Developed with Python 3.13. From the repository folder, run:
