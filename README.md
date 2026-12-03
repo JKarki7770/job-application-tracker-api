@@ -29,8 +29,9 @@ The app creates its SQLite database on startup.
 2. Use `GET /applications?work_arrangement=remote` to list remote applications.
 3. Use `PATCH /applications/{application_id}/status` with the ID from step 1
    and the body `{"status": "submitted", "confirmation_date": "2026-12-01"}`.
-4. Use `GET /applications/{application_id}/history` to see the recorded change.
-
+4. Use `GET /applications?work_arrangement=remote&status=submitted` to list
+   remote applications marked as submitted.
+5. Use `GET /applications/{application_id}/history` to see the recorded change.
 ## Run the tests
 
 ```bash
