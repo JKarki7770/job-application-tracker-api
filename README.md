@@ -32,6 +32,24 @@ The app creates its SQLite database on startup.
 4. Use `GET /applications?work_arrangement=remote&status=submitted` to list
    remote applications marked as submitted.
 5. Use `GET /applications/{application_id}/history` to see the recorded change.
+
+
+## Import applications from CSV
+
+The CSV must include `company`, `job_id`, `job_title`, and `work_arrangement`.
+Use `remote`, `hybrid`, or `on-site` for `work_arrangement`.
+
+Preview the sample first, then add `--save` to write valid rows to SQLite:
+
+```bash
+python import_applications.py sample-applications.csv
+python import_applications.py sample-applications.csv --save
+```
+
+Imported records start as drafts. Rows with an existing company and job ID
+are skipped. The included CSV contains fictional data.
+
+
 ## Run the tests
 
 ```bash
