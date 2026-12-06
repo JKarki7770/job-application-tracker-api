@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Job Application Tracker</title>
+  <link rel="stylesheet" href="/assets/style.css">
+  <script src="/assets/dashboard.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="shell top-content">
+      <span class="brand"><span class="brand-mark" aria-hidden="true">▦</span> Job Application Tracker</span>
+      <div class="top-actions">
+        <a class="docs" href="/docs">API docs</a>
+        <a class="button export" href="/applications/export.xlsx" download>
+          <span aria-hidden="true">↓</span> Export to Excel
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <div class="heading">
+      <div><h1>Applications</h1><p id="demo-note" hidden>Read-only demo with fictional records</p></div>
+      <button id="new-button" class="button primary" type="button" hidden>+ Add application</button>
+    </div>
+
+    <section class="metrics" aria-label="Application totals">
+      <div><span>Total tracked</span><strong id="tracked">—</strong></div>
+      <div><span>Submitted</span><strong id="submitted">—</strong></div>
+      <div><span>Interviews</span><strong id="interviews">—</strong></div>
+      <div><span>Offers</span><strong id="offers">—</strong></div>
+    </section>
+
+    <section class="card flow-card" aria-labelledby="flow-heading">
+      <div class="section-top">
+        <div>
+          <h2 id="flow-heading">Application flow</h2>
+          <p>Follow submitted applications through interviews and outcomes.</p>
+        </div>
+      </div>
+      <div id="flow" class="flow-scroll"></div>
+      <p id="flow-empty" class="blank" hidden>Record a submission to see the application flow.</p>
+    </section>
+
+    <section class="card" aria-labelledby="records-heading">
+      <div class="section-top table-top">
+        <h2 id="records-heading">Saved applications</h2>
+        <label class="search"><span>Search</span><input id="search" type="search" placeholder="Company, role, or job ID"></label>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Company and role</th><th>Job ID</th><th>Work arrangement</th><th>Status</th><th>Submitted on</th><th id="actions-column" hidden><span class="sr-only">Actions</span></th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <p id="empty" class="blank" hidden>No applications found.</p>
+    </section>
+    <p id="notice" role="status" aria-live="polite"></p>
+  </main>
+
+  <dialog id="add-dialog">
+    <form id="add-form">
+      <h2>Add application</h2>
+      <label>Company<input name="company" required></label>
+      <label>Job title<input name="job_title" required></label>
+      <label>Job ID<input name="job_id" required></label>
+      <label>Work arrangement<select name="work_arrangement"><option value="remote">Remote</option><option value="hybrid">Hybrid</option><option value="on-site">On-site</option></select></label>
+      <p class="form-error" role="alert"></p>
+      <div class="dialog-actions"><button class="button cancel" type="button">Cancel</button><button class="button primary">Save draft</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="update-dialog">
+    <form id="update-form">
+      <h2>Update status</h2>
+      <p id="update-company"></p>
+      <label>New status<select name="status"></select></label>
+      <label id="date-field">Confirmation date<input type="date" name="confirmation_date"></label>
+      <p class="form-error" role="alert"></p>
+      <div class="dialog-actions"><button class="button cancel" type="button">Cancel</button><button class="button primary">Save status</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

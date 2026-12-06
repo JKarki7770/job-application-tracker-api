@@ -2,7 +2,7 @@
 [![Python tests](https://github.com/JKarki7770/job-application-tracker-api/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/JKarki7770/job-application-tracker-api/actions/workflows/tests.yml)
 
 A REST API for tracking job applications, built with Python, FastAPI, and SQLite.
-It prevents duplicate entries and records when a draft is marked as submitted.
+It prevents duplicate entries, records application progress, and includes a browser dashboard.
 
 ## API preview
 
@@ -18,8 +18,9 @@ python -m pip install -r requirements.txt
 python -m uvicorn main:app --reload
 ```
 
+Open the [tracker dashboard](http://127.0.0.1:8000/) to add records, update their status, see a flow chart, or download all applications and status history as an Excel workbook. Open the downloaded workbook in Excel.
+
 Keep Uvicorn running, then open the [interactive API docs](http://127.0.0.1:8000/docs) in your browser. This address points to your own computer, so each visitor needs to start their own local copy of the API. The app creates its SQLite database on startup.
-The app creates its SQLite database on startup.
 
 ## Try the API
 
@@ -49,6 +50,16 @@ python import_applications.py sample-applications.csv --save
 Imported records start as drafts. Rows with an existing company and job ID
 are skipped. The included CSV contains fictional data.
 
+
+## Deploy the public demo on Render
+
+Create a Render Blueprint from this repository. The checked-in configuration
+uses a free Python web service and sets `TRACKER_DEMO=1`. The service seeds
+fictional records into a temporary database and blocks write requests. Start
+the app normally on your own computer to use the editable local tracker.
+
+Render's free service filesystem is temporary. A hosted editable tracker
+would need authentication and persistent storage.
 
 ## Run the tests
 
